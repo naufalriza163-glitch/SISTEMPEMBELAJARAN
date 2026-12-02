@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIMEP</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F7F1E7;--brown:#A97850;--gold:#D9B66F;--sage:#526B5B;--ink:#343434;--grey:#77716B;--beige:#E8DED0}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);background:radial-gradient(circle at 100% 0,#F3E3C8 0,transparent 40%),radial-gradient(circle at 0 100%,#E4EBDD 0,transparent 35%),var(--cream);background-attachment:fixed}
+h1,h2,h3,.t{font-family:'Playfair Display',serif;margin:0 0 6px}h1{font-size:28px}h2{font-size:21px}h3{font-size:17px}.g{color:var(--grey);font-size:13px}
+.card{background:#fff;border:1px solid var(--beige);border-radius:20px;box-shadow:0 6px 22px rgba(169,120,80,.09);padding:18px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(169,120,80,.16)}
+button{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#B98760,#A97850);color:#fff;border:0;border-radius:13px;padding:10px 16px;font:600 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer;margin:2px;box-shadow:0 4px 12px rgba(169,120,80,.28);transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-1px);box-shadow:0 7px 16px rgba(169,120,80,.34)}button:active{transform:scale(.97)}
+.btn2{background:#fff;color:var(--brown);border:1.5px solid var(--brown);box-shadow:none}.red{background:linear-gradient(135deg,#c4503e,#b3402f);box-shadow:none}
+input,select,textarea{width:100%;border:1.5px solid var(--beige);border-radius:13px;padding:11px 13px;font:inherit;background:#fff;margin:4px 0 10px;transition:border .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 4px rgba(217,182,111,.25)}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:16px 0}.g2{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin:14px 0}
+.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;flex:none}.c1{background:#F3E4D3;color:#A97850}.c2{background:#F8EDCB;color:#9a7a22}.c3{background:#DFE9E2;color:#526B5B}
+.st{display:flex;flex-direction:column;gap:6px;animation:up .5s both}.st b{font-size:30px;line-height:1}.gr>*:nth-child(2){animation-delay:.05s}.gr>*:nth-child(3){animation-delay:.1s}.gr>*:nth-child(4){animation-delay:.15s}.gr>*:nth-child(5){animation-delay:.2s}.gr>*:nth-child(6){animation-delay:.25s}
+.bd{display:inline-block;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:700;background:#F3E4D3;color:#8a5f3a}.bd.s{background:#DFE9E2;color:#3f574a}.bd.y{background:#F8EDCB;color:#8a6d1c}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:12px 0;padding-bottom:4px}.tabs button{white-space:nowrap;box-shadow:none}
+.pb{height:11px;background:var(--beige);border-radius:9px;overflow:hidden}.pb i{display:block;height:100%;background:linear-gradient(90deg,var(--sage),#7b9a86);border-radius:9px;transition:width .8s}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th{font-size:12px;color:var(--grey);text-transform:uppercase;letter-spacing:.04em}td,th{padding:10px 8px;border-bottom:1px solid var(--beige);text-align:left}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#fff 0,#F8EBD6 100%);border-radius:24px}
+.hero:before{content:"";position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(217,182,111,.25)}
+.hero>*{position:relative}.hero svg.il{width:210px;max-width:40vw;flex:none}
+.item{display:flex;gap:14px;align-items:flex-start;margin:12px 0;border-left:5px solid var(--brown)}.item.k{border-left-color:var(--sage)}.item>div:last-child{flex:1;min-width:0}
+#login{min-height:100vh;display:grid;place-items:center;padding:16px;background:linear-gradient(rgba(247,241,231,.78),rgba(247,241,231,.78)),url(perpustakaan.webp) center/cover,var(--cream)}
+.lg{display:grid;grid-template-columns:1.05fr 1fr;width:100%;max-width:980px;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 30px 70px rgba(169,120,80,.25);animation:up .6s both}
+.lgl{padding:38px;background:linear-gradient(160deg,#F6E8CF,#EBD5A8 60%,#DCE6DB);display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.lgl h2{font-size:30px;line-height:1.2}.lgl em{color:var(--brown)}.lgr{padding:38px}
+.logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--brown),var(--gold));display:grid;place-items:center;color:#fff;box-shadow:0 8px 18px rgba(169,120,80,.35)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--cream);padding:5px;border-radius:15px;margin:16px 0}.seg label{cursor:pointer}.seg input{display:none}
+.seg span{display:block;text-align:center;padding:10px;border-radius:11px;font-weight:700;color:var(--grey);transition:.2s}.seg input:checked+span{background:var(--brown);color:#fff;box-shadow:0 4px 10px rgba(169,120,80,.3)}
+.pw{position:relative}.pw span{position:absolute;right:13px;top:13px;cursor:pointer;color:var(--grey)}
+#app{display:none}#sb{width:262px;background:#fff;border-right:1px solid var(--beige);position:fixed;inset:0 auto 0 0;padding:16px;z-index:40;transition:transform .28s;display:flex;flex-direction:column}
+nav{flex:1}nav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;cursor:pointer;font-weight:600;color:#55504b;margin:3px 0;transition:.2s}nav a:hover{background:var(--cream);transform:translateX(3px)}
+nav a.on{background:linear-gradient(135deg,#B98760,#A97850);color:#fff;box-shadow:0 6px 14px rgba(169,120,80,.32)}
+.me{display:flex;gap:10px;align-items:center;padding:12px;background:var(--cream);border-radius:16px}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--brown));color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+main{margin-left:262px;min-width:0;transition:margin .28s}#tb{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--beige);position:sticky;top:0;z-index:20}
+#c{padding:20px;max-width:1120px;margin:auto;animation:up .35s both}
+@media(max-width:899px){main{margin-left:0}#sb{transform:translateX(-100%)}body.tg #sb{transform:none;box-shadow:0 0 0 100vmax rgba(52,52,52,.35)}.g2{grid-template-columns:1fr}.lg{grid-template-columns:1fr}.lgl{display:none}.lgr{padding:28px 22px}h1{font-size:24px}}
+@media(min-width:900px){body.tg #sb{transform:translateX(-100%)}body.tg main{margin-left:0}}
+.mo{position:fixed;inset:0;background:rgba(52,52,52,.45);backdrop-filter:blur(3px);z-index:90;display:grid;place-items:center;padding:12px}.mb{width:100%;max-width:660px;max-height:92vh;overflow:auto;animation:up .3s both}
+.op{display:block;padding:7px 10px;border-radius:11px;cursor:pointer}.op:hover{background:var(--cream)}.op input{width:auto;margin-right:8px}
+#ts{position:fixed;top:14px;right:14px;left:14px;z-index:99;max-width:360px;margin-left:auto;padding:13px 18px;border-radius:14px;color:#fff;display:none;box-shadow:0 10px 26px rgba(0,0,0,.2);animation:up .3s both;font-weight:600}
+.empty{text-align:center;padding:30px}.empty svg{width:170px}
+.b{transform-box:fill-box;transform-origin:bottom;animation:grow .8s both}.dn{animation:dn 1s both}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes grow{from{transform:scaleY(0)}}@keyframes dn{from{stroke-dasharray:0 999}}
+@media print{#sb,#tb,button,#q{display:none}main{margin:0}}
+</style>
+</head>
+<body>
+
+<div id="ts"></div>
+
+<div id="login">
+<div class="lg">
+<section class="lgl">
+<div class="row" style="justify-content:flex-start;gap:12px">
+<div class="logo" id="lg1"></div>
+<b class="t" style="font-size:26px">SIMEP</b>
+</div>
+<div>
+<h2>Belajar lebih terarah, <em>hasil lebih terukur.</em></h2>
+<p class="g" style="font-size:14px">Kelola materi, tugas, dan kuis dalam satu tempat yang nyaman.</p>
+</div>
+<div id="lill"></div>
+</section>
+
+<form class="lgr" onsubmit="doLogin(event)">
+<div style="text-align:center">
+<div class="logo" id="lg2" style="margin:0 auto 10px"></div>
+<h1>Selamat Datang</h1>
+<p class="g">Sistem Monitoring dan Evaluasi Pembelajaran</p>
+</div>
+
+<div class="seg">
+<label><input type="radio" name="r" value="guru" checked><span>Guru</span></label>
+<label><input type="radio" name="r" value="siswa"><span>Siswa</span></label>
+</div>
+
+<b style="font-size:13px">Username</b>
+<input id="u" autocapitalize="none" autocomplete="username" placeholder="Masukkan username">
+
+<b style="font-size:13px">Password</b>
+<div class="pw">
+<input id="p" type="password" autocomplete="current-password" placeholder="Masukkan password">
+<span id="eye"></span>
+</div>
+
+<button style="width:100%;justify-content:center;padding:13px">Login</button>
+</form>
+</div>
+</div>
+
+<div id="app">
+<aside id="sb"></aside>
+<main>
+<div id="tb"></div>
+<div id="c"></div>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://lmlcxsmdzyjxxyadrria.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_CkgF8bwDNQZ46VFZIRhZDQ_0REPLeou";
+
+const sb = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log("Supabase berhasil diinisialisasi");
+</script>
+
+<script>
+const P={
+home:'M3 11l9-8 9 8M5 10v10h14V10',
+book:'M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z',
+clip:'M9 4h6v3H9zM7 5H5v16h14V5h-2M9 12h6M9 16h4',
+chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',
+user:'M20 21a8 8 0 0 0-16 0M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8',
+out:'M9 21H5V3h4M16 17l5-5-5-5M21 12H9',
+cup:'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3',
+users:'M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M21 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
+file:'M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6',
+help:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01',
+ok:'M20 6L9 17l-5-5',
+clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 6v6l4 2',
+star:'M12 2l3 7 7 .6-5.3 4.7 1.7 7.2-6.4-3.7-6.4 3.7 1.7-7.2L2 9.6 9 9z',
+menu:'M3 6h18M3 12h18M3 18h18',
+plus:'M12 5v14M5 12h14',
+eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6',
+dl:'M12 3v12M7 10l5 5 5-5M4 21h16',
+trash:'M4 7h16M10 11v6M14 11v6M6 7l1 14h10l1-14M9 7V4h6v3',
+send:'M22 2L11 13M22 2l-7 20-4-9-9-4z',
+print:'M6 9V3h12v6M6 18H4v-7h16v7h-2M6 14h12v7H6z',
+bulb:'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3',
+link:'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1'
+};
+
+const I=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${P[n]}"/></svg>`;
+
+const ILL={
+st:`<svg class="il" viewBox="0 0 240 180"><circle cx="130" cy="95" r="78" fill="#F1E3D3"/><rect x="30" y="140" width="90" height="16" rx="4" fill="#A97850"/><rect x="40" y="124" width="76" height="16" rx="4" fill="#D9B66F"/><rect x="34" y="108" width="82" height="16" rx="4" fill="#526B5B"/><path d="M120 172c0-30 18-48 50-48s50 18 50 48z" fill="#526B5B"/><circle cx="170" cy="92" r="26" fill="#F2C9A0"/><path d="M144 90c0-22 14-30 28-30s26 8 26 26c-8-10-20-14-54 4z" fill="#4a3123"/><circle cx="161" cy="95" r="2.5" fill="#343434"/><circle cx="179" cy="95" r="2.5" fill="#343434"/><path d="M163 105q7 6 14 0" stroke="#343434" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="148" y="128" width="44" height="30" rx="4" fill="#fff" stroke="#A97850" stroke-width="3"/><path d="M170 128v30" stroke="#A97850" stroke-width="3"/><path d="M205 36l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#D9B66F"/><circle cx="62" cy="62" r="6" fill="#D9B66F" opacity=".7"/><circle cx="214" cy="120" r="4" fill="#A97850" opacity=".5"/></svg>`,
+em:`<svg viewBox="0 0 160 120"><circle cx="80" cy="60" r="50" fill="#F1E3D3"/><rect x="52" y="28" width="48" height="62" rx="6" fill="#fff" stroke="#A97850" stroke-width="3"/><path d="M62 48h28M62 60h28M62 72h18" stroke="#D9B66F" stroke-width="4" stroke-linecap="round"/><circle cx="108" cy="82" r="14" fill="#fff" stroke="#526B5B" stroke-width="4"/><path d="M118 92l12 12" stroke="#526B5B" stroke-width="5" stroke-linecap="round"/></svg>`
+};
+
+const $=s=>document.querySelector(s);
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F=t=>t?new Date(t).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):'-';
+const now=()=>new Date().toISOString();
+const fx=v=>v==null?'–':(+v).toFixed(1);
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+
+let me=null,pg='dash',tab='all',T=0;
+let MAT=[],ACT=[],SUB=[],ATT=[],LOGS=[],SIS=[],QS={};
+let WT={t:50,k:50};
+let kelasFilter='Semua';
+
+const AL={
+login:'Login',
+logout:'Logout',
+buka_materi:'Membuka materi',
+unduh_materi:'Mengunduh materi',
+kumpul_tugas:'Mengumpulkan tugas',
+mulai_kuis:'Memulai kuis',
+selesai_kuis:'Menyelesaikan kuis'
+};
+
+function toast(m,e){
+const t=$('#ts');
+t.textContent=m;
+t.style.background=e?'#b3402f':'#526B5B';
+t.style.display='block';
+setTimeout(()=>t.style.display='none',3600);
+}
+
+const modal=x=>{
+closeM();
+const d=document.createElement('div');
+d.id='m';
+d.className='mo';
+d.innerHTML=`<div class="card mb">${x}<p><button class="btn2" onclick="closeM()">Tutup</button></p></div>`;
+document.body.appendChild(d);
+};
+
+const closeM=()=>{
+clearInterval(T);
+$('#m')?.remove();
+};
+
+const empty=(t='Belum ada aktivitas pembelajaran')=>`<div class="card empty">${ILL.em}<p class="g">${t}</p></div>`;
+
+const card=(l,n,i,c='c1')=>`<div class="card st"><div class="ic ${c}">${I(i,22)}</div><b>${n}</b><span class="g">${l}</span></div>`;
+
+const donut=(p,l)=>{
+const r=42,c=2*Math.PI*r;
+return `<div style="text-align:center"><svg viewBox="0 0 100 100" width="110"><circle cx="50" cy="50" r="${r}" fill="none" stroke="#E8DED0" stroke-width="11"/><circle class="dn" cx="50" cy="50" r="${r}" fill="none" stroke="#526B5B" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" font-size="19" font-weight="800" fill="#343434">${p}%</text></svg><div class="g">${l}</div></div>`;
+};
+
+const bars=(a,col='#A97850')=>{
+if(!a.length)return '<p class="g">Belum ada data.</p>';
+const m=Math.max(1,...a.map(x=>x.v)),n=a.length,bw=Math.min(40,300/n-12);
+return `<svg viewBox="0 0 300 140" style="width:100%">`+a.map((x,i)=>{
+const hh=x.v/m*88,cx=i*(300/n)+150/n;
+return `<rect class="b" x="${cx-bw/2}" y="${112-hh}" width="${bw}" height="${hh}" rx="7" fill="${col}" opacity="${i%2?.75:1}"/><text x="${cx}" y="${106-hh}" font-size="10" font-weight="700" text-anchor="middle" fill="#343434">${x.v}</text><text x="${cx}" y="130" font-size="9" text-anchor="middle" fill="#77716B">${E(x.l)}</text>`;
+}).join('')+`</svg>`;
+};
+
+const last7=()=>{
+const r=[];
+for(let i=6;i>=0;i--){
+const d=new Date();
+d.setDate(d.getDate()-i);
+const k=d.toDateString();
+r.push({
+l:d.toLocaleDateString('id-ID',{weekday:'short'}),
+v:LOGS.filter(x=>new Date(x.created_at).toDateString()==k).length
+});
+}
+return r;
+};
+
+/* ================= AUTH ================= */
+
+$('#lg1').innerHTML=I('book',26);
+$('#lg2').innerHTML=I('book',26);
+$('#lill').innerHTML=ILL.st;
+$('#eye').innerHTML=I('eye');
+$('#eye').onclick=()=>$('#p').type=$('#p').type=='password'?'text':'password';
+
+async function loginSupabase(username,password,selectedRole){
+const {data,error}=await sb.auth.signInWithPassword({
+email:username.trim().toLowerCase()+"@simep.invalid",
+password:password
+});
+
+if(error)throw error;
+
+const {data:profile,error:profileError}=await sb
+.from('profiles')
+.select('*')
+.eq('id',data.user.id)
+.single();
+
+if(profileError){
+await sb.auth.signOut();
+throw profileError;
+}
+
+if(profile.role!==selectedRole){
+await sb.auth.signOut();
+throw new Error('Role akun tidak sesuai.');
+}
+
+return profile;
+}
+
+async function doLogin(e){
+e.preventDefault();
+
+const u=$('#u').value.trim().toLowerCase();
+const p=$('#p').value;
+const r=document.querySelector('[name=r]:checked').value;
+
+try{
+me=await loginSupabase(u,p,r);
+
+await sb.from('activity_log').insert({
+user_id:me.id,
+aksi:'login'
+});
+
+await loadAll();
+start();
+}catch(err){
+console.error(err);
+toast(err.message||'Login gagal. Periksa username, password, dan role.',1);
+}
+}
+
+async function logout(){
+try{
+await sb.from('activity_log').insert({
+user_id:me.id,
+aksi:'logout'
+});
+}catch(e){}
+
+await sb.auth.signOut();
+
+me=null;
+MAT=[];ACT=[];SUB=[];ATT=[];LOGS=[];SIS=[];QS={};
+
+location.reload();
+}
+
+const MN={
+guru:[
+['dash','home','Dashboard'],
+['mat','book','Materi'],
+['eval','clip','Tugas & Evaluasi'],
+['rek','chart','Rekap Mentoring'],
+['prof','user','Profil']
+],
+siswa:[
+['dash','home','Dashboard'],
+['mat','book','Materi'],
+['eval','clip','Tugas & Evaluasi'],
+['has','cup','Hasil Belajar'],
+['prof','user','Profil']
+]
+};
+
+function start(){
+$('#login').style.display='none';
+$('#app').style.display='block';
+
+$('#sb').innerHTML=`
+<div class="row" style="justify-content:flex-start;gap:12px;padding:6px 6px 18px">
+<div class="logo" style="width:44px;height:44px">${I('book',22)}</div>
+<div>
+<div class="t" style="font-size:24px;line-height:1">SIMEP</div>
+<div class="g">${me.role=='guru'?'Panel Guru':'Panel Siswa'}</div>
+</div>
+</div>
+<nav>
+${MN[me.role].map(m=>`<a id="n_${m[0]}" onclick="go('${m[0]}')">${I(m[1])}<span>${m[2]}</span></a>`).join('')}
+</nav>
+<div class="me">
+<div class="av">${E(me.name[0]).toUpperCase()}</div>
+<div style="min-width:0">
+<b style="font-size:13px">${E(me.name)}</b>
+<div class="g">${me.role=='guru'?'Guru':E(me.class_name)}</div>
+</div>
+</div>
+<a onclick="logout()" style="display:flex;gap:12px;padding:12px 14px;cursor:pointer;font-weight:600;color:#b3402f;margin-top:6px">${I('out')}<span>Logout</span></a>`;
+
+$('#tb').innerHTML=`
+<button class="btn2" onclick="document.body.classList.toggle('tg')" style="padding:8px 11px">${I('menu')}</button>
+<div class="row" style="gap:10px">
+<div style="text-align:right" class="g"><b style="color:var(--ink)">${E(me.name)}</b></div>
+<div class="av">${E(me.name[0]).toUpperCase()}</div>
+</div>`;
+
+go('dash');
+}
+
+function go(p){
+pg=p;
+
+if(innerWidth<900)document.body.classList.remove('tg');
+
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.id=='n_'+p));
+
+const c=$('#c');
+c.style.animation='none';
+c.offsetWidth;
+c.style.animation='';
+c.innerHTML=V[p]();
+
+scrollTo(0,0);
+}
+
+/* ================= DATA ================= */
+
+const vis=s=>ACT.filter(a=>a.status=='pub'&&(a.class_name=='Semua'||a.class_name==s.class_name));
+const over=a=>a.deadline&&new Date(a.deadline)<new Date();
+const sub=(a,s)=>SUB.find(x=>x.activity_id==a&&x.student_id==s);
+const att=(a,s)=>ATT.find(x=>x.activity_id==a&&x.student_id==s);
+
+function calc(s){
+const A=vis(s);
+const ts=A.filter(a=>a.activity_type=='tugas');
+const ks=A.filter(a=>a.activity_type=='kuis');
+
+const t=avg(ts.map(a=>sub(a.id,s.id)?.score).filter(v=>v!=null));
+const k=avg(ks.map(a=>att(a.id,s.id)?.score).filter(v=>v!=null));
+
+const r=t!=null&&k!=null?(t*WT.t+k*WT.k)/100:(t??k);
+
+const dn=ts.filter(a=>sub(a.id,s.id)).length+ks.filter(a=>att(a.id,s.id)).length;
+
+return{
+t,
+k,
+r,
+p:A.length?Math.round(dn/A.length*100):0,
+n:A.length
+};
+}
+
+async function log(activity,details=null){
+if(!me||me.role!=='siswa')return;
+
+try{
+await sb.from('student_logs').insert({
+student_id:me.id,
+activity,
+details
+});
+}catch(e){
+console.error(e);
+}
+}
+
+async function loadAll(){
+const guru=me.role==='guru';
+
+let mq=sb.from('materials').select('*').order('created_at',{ascending:false});
+
+if(!guru){
+mq=mq.or(`class_name.eq.Semua,class_name.eq.${me.class_name}`);
+}
+
+const m=await mq;
+if(m.error)throw m.error;
+MAT=m.data||[];
+
+let aq=sb.from('activities').select('*').order('created_at',{ascending:false});
+
+if(!guru){
+aq=aq.or(`class_name.eq.Semua,class_name.eq.${me.class_name}`);
+}
+
+const a=await aq;
+if(a.error)throw a.error;
+ACT=a.data||[];
+
+if(guru){
+const s=await sb.from('profiles').select('*').eq('role','siswa').order('name');
+if(s.error)throw s.error;
+SIS=s.data||[];
+
+const su=await sb.from('submissions').select('*');
+if(su.error)throw su.error;
+SUB=su.data||[];
+
+const at=await sb.from('quiz_attempts').select('*');
+if(at.error)throw at.error;
+ATT=at.data||[];
+
+const lg=await sb.from('student_logs').select('*').order('created_at',{ascending:false}).limit(300);
+if(lg.error)throw lg.error;
+LOGS=lg.data||[];
+
+const qq=await sb.from('quiz_questions').select('*').order('urut');
+if(qq.error)throw qq.error;
+
+const kk=await sb.from('quiz_keys').select('question_id,kunci');
+if(kk.error)throw kk.error;
+
+QS={};
+
+(qq.data||[]).forEach(q=>{
+QS[q.activity_id]??=[];
+QS[q.activity_id].push({
+...q,
+kunci:(kk.data||[]).find(k=>k.question_id===q.id)?.kunci??null
+});
+});
+}else{
+const su=await sb.from('submissions').select('*').eq('student_id',me.id);
+if(su.error)throw su.error;
+SUB=su.data||[];
+
+const at=await sb.from('quiz_attempts').select('*').eq('student_id',me.id);
+if(at.error)throw at.error;
+ATT=at.data||[];
+
+const lg=await sb.from('student_logs').select('*').eq('student_id',me.id).order('created_at',{ascending:false}).limit(150);
+if(lg.error)throw lg.error;
+LOGS=lg.data||[];
+
+const ids=ACT.filter(a=>a.activity_type=='kuis').map(a=>a.id);
+QS={};
+
+if(ids.length){
+const qq=await sb.from('quiz_questions')
+.select('id,activity_id,urut,pertanyaan,opsi')
+.in('activity_id',ids)
+.order('urut');
+
+if(qq.error)throw qq.error;
+
+(qq.data||[]).forEach(q=>{
+QS[q.activity_id]??=[];
+QS[q.activity_id].push(q);
+});
+}
+}
+
+const st=await sb.from('settings').select('*').limit(1);
+
+if(!st.error&&st.data?.[0]){
+WT={
+t:st.data[0].bobot_tugas,
+k:st.data[0].bobot_kuis
+};
+}
+}
+
+async function refresh(){
+await loadAll();
+go(pg);
+}
+
+const V={};
+
+/* ================= DASHBOARD ================= */
+
+V.dash=()=>me.role=='guru'?dG():dS();
+
+function dG(){
+const A=ACT.filter(a=>a.status=='pub');
+const T_=A.filter(a=>a.activity_type=='tugas');
+const K_=A.filter(a=>a.activity_type=='kuis');
+
+const ex=(L,fn)=>L.reduce((n,a)=>n+SIS.filter(s=>a.class_name=='Semua'||a.class_name==s.class_name).length,0);
+
+const eT=ex(T_);
+const gT=SUB.filter(x=>T_.some(a=>a.id==x.activity_id)).length;
+const eK=ex(K_);
+const gK=ATT.filter(x=>K_.some(a=>a.id==x.activity_id)).length;
+
+const pT=eT?Math.round(gT/eT*100):0;
+const pK=eK?Math.round(gK/eK*100):0;
+const wk=Date.now()-6048e5;
+
+const ak=SIS.length?Math.round(SIS.filter(s=>LOGS.some(l=>l.student_id==s.id&&new Date(l.created_at)>wk)).length/SIS.length*100):0;
+
+const rec=[
+...MAT.map(x=>({...x,k:'Materi'})),
+...ACT.filter(a=>a.status=='pub').map(x=>({...x,k:x.activity_type=='kuis'?'Kuis':'Tugas'}))
+].sort((a,b)=>b.created_at.localeCompare(a.created_at)).slice(0,4);
+
+return `
+<div class="card hero" style="margin-bottom:6px">
+<h1>Selamat Datang, Bapak/Ibu Guru!</h1>
+<p class="g" style="font-size:14px">Pantau perkembangan belajar siswa Anda hari ini.</p>
+</div>
+
+<div class="gr">
+${card('Siswa',SIS.length,'users')}
+${card('Materi tersedia',MAT.length,'book','c2')}
+${card('Tugas aktif',T_.length,'file','c3')}
+${card('Kuis aktif',K_.length,'help')}
+${card('Tugas dikumpulkan',gT,'ok','c3')}
+${card('Belum selesai',Math.max(0,eT-gT),'clock','c2')}
+</div>
+
+<div class="g2">
+<div class="card">
+<h3>Aktivitas Siswa (7 hari)</h3>
+${bars(last7())}
+</div>
+
+<div class="card">
+<h3>Monitoring</h3>
+<div class="row" style="justify-content:space-around">
+${donut(ak,'Siswa aktif')}
+${donut(pT,'Tugas')}
+${donut(pK,'Kuis')}
+</div>
+</div>
+</div>
+
+<div class="g2">
+<div class="card">
+<h3>Aktivitas Siswa Terbaru</h3>
+${LOGS.length?`
+<div class="tw">
+<table>
+${LOGS.slice(0,8).map(l=>{
+const s=SIS.find(x=>x.id==l.student_id)||{};
+return `<tr><td><b>${E(s.name||'Siswa')}</b></td><td>${E(s.class_name||'')}</td><td>${E(AL[l.activity]||l.activity)}</td><td class="g">${F(l.created_at)}</td></tr>`;
+}).join('')}
+</table>
+</div>`:'<p class="g">Belum ada aktivitas siswa.</p>'}
+</div>
+
+<div class="card">
+<h3>Baru Dipublikasikan</h3>
+${rec.length?rec.map(r=>`<p><span class="bd ${r.k=='Kuis'?'s':r.k=='Materi'?'y':''}">${r.k}</span> ${E(r.title)}</p>`).join(''):'<p class="g">Belum ada.</p>'}
+</div>
+</div>`;
+}
+
+const MOT=[
+'Setiap langkah kecil membawamu lebih dekat ke tujuan.',
+'Belajar hari ini, hebat esok hari.',
+'Tidak apa salah, yang penting terus mencoba.',
+'Rajin pangkal pandai!'
+];
+
+function dS(){
+const A=vis(me);
+const ts=A.filter(a=>a.activity_type=='tugas');
+const ks=A.filter(a=>a.activity_type=='kuis');
+const c=calc(me);
+
+const bt=ts.filter(a=>!sub(a.id,me.id));
+const bk=ks.filter(a=>!att(a.id,me.id));
+
+const nl=A.map(a=>({
+l:a.title.slice(0,7),
+v:(a.activity_type=='tugas'?sub(a.id,me.id):att(a.id,me.id))?.score
+})).filter(x=>x.v!=null).slice(0,7).map(x=>({...x,v:Math.round(x.v)}));
+
+return `
+<div class="card hero">
+<div class="row">
+<div style="flex:1;min-width:200px">
+<h1>Halo, Selamat Datang, ${E(me.name)}!</h1>
+<p class="g" style="font-size:14px">Siap belajar dan meraih pencapaian baru hari ini?</p>
+</div>
+${ILL.st}
+</div>
+</div>
+
+<div class="gr">
+${card('Materi tersedia',MAT.filter(m=>m.class_name=='Semua'||m.class_name==me.class_name).length,'book','c2')}
+${card('Tugas belum dikerjakan',bt.length,'clock')}
+${card('Tugas dikumpulkan',ts.length-bt.length,'ok','c3')}
+${card('Kuis belum dikerjakan',bk.length,'help','c2')}
+${card('Nilai rata-rata',fx(c.r),'star','c3')}
+</div>
+
+<div class="g2">
+<div class="card">
+<h3>Perkembangan Nilai</h3>
+${bars(nl,'#526B5B')}
+</div>
+
+<div class="card" style="text-align:center">
+<h3>Progress Belajar</h3>
+${donut(c.p,'Aktivitas selesai')}
+</div>
+</div>
+
+<div class="g2">
+<div class="card">
+<h3>Tugas Mendatang</h3>
+${bt.length?bt.map(a=>`<p><span class="bd">Tugas</span> ${E(a.title)} <span class="g">· tenggat ${F(a.deadline)}</span></p>`).join(''):'<p class="g">Tidak ada tugas yang menunggu. Kerja bagus!</p>'}
+</div>
+
+<div class="card">
+<h3>Kuis Aktif</h3>
+${bk.filter(a=>!over(a)).map(a=>`<p><span class="bd s">Kuis</span> ${E(a.title)} <button onclick="go('eval')">Kerjakan</button></p>`).join('')||'<p class="g">Belum ada kuis aktif.</p>'}
+</div>
+</div>
+
+<div class="card row" style="justify-content:flex-start;gap:14px">
+<div class="ic c2">${I('bulb',22)}</div>
+<b>${MOT[Math.floor(Date.now()/36e5)%MOT.length]}</b>
+</div>`;
+}
+
+/* ================= MATERI ================= */
+
+V.mat=()=>{
+const L=MAT.filter(m=>me.role=='guru'||m.class_name=='Semua'||m.class_name==me.class_name);
+
+return `
+<div class="row">
+<h1>Materi</h1>
+${me.role=='guru'?`<button onclick="formMat()">${I('plus',18)} Tambah Materi</button>`:''}
+</div>
+
+${L.length?L.map(m=>`
+<div class="card item" style="border-left-color:var(--gold)">
+<div class="ic c2">${I('book',22)}</div>
+<div>
+<b>${E(m.title)}</b>
+<span class="bd y">${E(m.class_name)}</span>
+<p class="g">${E(m.description)}</p>
+
+<button onclick="openMat('${m.id}')">${I('link',16)} Buka</button>
+
+${me.role=='guru'?`
+<button class="btn2" onclick="editMat('${m.id}')">Edit</button>
+<button class="red" onclick="delMat('${m.id}')">${I('trash',16)}</button>`:''}
+</div>
+</div>`).join(''):empty()}`;
+};
+
+function formMat(id=null){
+const m=id?MAT.find(x=>x.id==id):null;
+
+modal(`
+<h2>${m?'Edit':'Tambah'} Materi</h2>
+
+Judul
+<input id="f1" value="${E(m?.title||'')}">
+
+Deskripsi
+<textarea id="f2">${E(m?.description||'')}</textarea>
+
+Kelas (Semua / nama kelas)
+<input id="f3" value="${E(m?.class_name||'Semua')}">
+
+Tautan materi (Google Drive / YouTube / PDF)
+<input id="f5" placeholder="https://..." value="${E(m?.file_url||'')}">
+
+<button onclick="saveMat('${id||''}')">Simpan & Publikasikan</button>
+`);
+}
+
+async function saveMat(id){
+const title=$('#f1').value.trim();
+
+if(!title)return toast('Judul wajib diisi',1);
+
+const payload={
+title,
+description:$('#f2').value,
+class_name:$('#f3').value.trim()||'Semua',
+file_url:$('#f5').value.trim()||null,
+created_by:me.id
+};
+
+const {error}=id
+?await sb.from('materials').update(payload).eq('id',id)
+:await sb.from('materials').insert(payload);
+
+if(error)return toast(error.message,1);
+
+closeM();
+toast('Materi tersimpan');
+await refresh();
+}
+
+function openMat(i){
+const m=MAT.find(x=>x.id==i);
+log('buka_materi',i);
+m.file_url?window.open(m.file_url,'_blank'):toast('Materi ini tidak memiliki tautan',1);
+}
+
+async function delMat(i){
+if(!confirm('Hapus materi ini?'))return;
+
+const {error}=await sb.from('materials').delete().eq('id',i);
+if(error)return toast(error.message,1);
+
+toast('Materi dihapus');
+await refresh();
+}
+
+/* ================= TUGAS & EVALUASI ================= */
+
+const tabF=a=>tab=='all'
+||(tab=='tugas'&&a.activity_type=='tugas')
+||(tab=='kuis'&&a.activity_type=='kuis')
+||(tab=='draft'&&a.status=='draft')
+||(tab=='aktif'&&a.status=='pub'&&!over(a))
+||(tab=='selesai'&&over(a));
+
+V.eval=()=>{
+const L=(me.role=='guru'?ACT:vis(me)).filter(tabF);
+
+return `
+<div class="row">
+<h1>Tugas & Evaluasi</h1>
+${me.role=='guru'?`<button onclick="choose()">${I('plus',18)} BUAT AKTIVITAS</button>`:''}
+</div>
+
+<div class="tabs">
+${[['all','Semua Aktivitas'],['tugas','Tugas'],['kuis','Kuis'],['draft','Draft'],['aktif','Aktif'],['selesai','Selesai']].map(t=>`<button class="${tab==t[0]?'':'btn2'}" onclick="tab='${t[0]}';go('eval')">${t[1]}</button>`).join('')}
+</div>
+
+${L.length?L.map(item).join(''):empty()}`;
+};
+
+function item(a){
+const k=a.activity_type=='kuis';
+let s='';
+
+if(me.role=='guru'){
+s=`
+<span class="bd ${a.status=='pub'?'s':'y'}">${a.status=='pub'?'Dipublikasikan':'Draft'}</span>
+<p class="g">Kelas ${E(a.class_name)} · batas ${F(a.deadline)}</p>
+
+<button onclick="hasil('${a.id}')">${k?'Lihat Hasil':'Lihat Pengumpulan'}</button>
+<button class="btn2" onclick="togPub('${a.id}')">${a.status=='pub'?'Jadikan Draft':'Publikasikan'}</button>
+<button class="red" onclick="delAct('${a.id}')">${I('trash',16)}</button>`;
+}else if(!k){
+const x=sub(a.id,me.id);
+const late=x&&over(a)&&new Date(x.submitted_at)>new Date(a.deadline);
+
+s=`
+<p class="g">Tenggat ${F(a.deadline)}</p>
+<p>${x?(x.score!=null?`<span class="bd s">Dinilai</span> Nilai <b>${x.score}</b>${x.feedback?' · Catatan: '+E(x.feedback):''}`:late?'<span class="bd y">Terlambat</span> menunggu nilai':'<span class="bd s">Sudah dikumpulkan</span>'):'<span class="bd y">Belum dikerjakan</span>'}</p>
+
+<button onclick="kerja('${a.id}')">${I('send',16)} ${x?'Kirim Ulang':'Kerjakan'}</button>`;
+}else{
+const x=att(a.id,me.id);
+
+s=`
+<p class="g">${a.duration?a.duration+' menit · ':''}ditutup ${F(a.deadline)}</p>
+<p>${x?`<span class="bd s">Selesai</span> Nilai <b>${x.score}</b>`:over(a)?'<span class="bd">Ditutup</span>':'<span class="bd y">Belum dikerjakan</span>'}</p>
+
+${(!x||a.allow_retry)&&!over(a)?`<button onclick="startKuis('${a.id}')">Mulai Kuis</button>`:''}`;
+}
+
+return `
+<div class="card item ${k?'k':''}">
+<div class="ic ${k?'c3':'c1'}">${I(k?'help':'file',22)}</div>
+<div>
+<span class="bd ${k?'s':''}">${k?'Kuis':'Tugas'}</span>
+<b>${E(a.title)}</b>
+<p class="g">${E(a.description)}</p>
+${s}
+</div>
+</div>`;
+}
+
+const choose=()=>modal(`
+<h2>Buat Aktivitas</h2>
+<div class="gr">
+<div class="card" style="cursor:pointer;text-align:center" onclick="formTugas()">
+<div class="ic c1" style="margin:auto">${I('file',24)}</div>
+<b>Buat Tugas</b>
+</div>
+
+<div class="card" style="cursor:pointer;text-align:center" onclick="formKuis()">
+<div class="ic c3" style="margin:auto">${I('help',24)}</div>
+<b>Buat Kuis</b>
+</div>
+</div>`);
+
+function formTugas(){
+modal(`
+<h2>Buat Tugas</h2>
+
+Judul
+<input id="f1">
+
+Petunjuk
+<textarea id="f2"></textarea>
+
+Kelas (Semua / nama kelas)
+<input id="f3" value="Semua">
+
+Batas pengumpulan
+<input id="f4" type="datetime-local">
+
+<button class="btn2" onclick="saveT('draft')">Simpan Draft</button>
+<button onclick="saveT('pub')">Publikasikan</button>
+`);
+}
+
+async function saveT(st){
+const title=$('#f1').value.trim();
+
+if(!title)return toast('Judul wajib diisi',1);
+
+const {error}=await sb.from('activities').insert({
+title,
+description:$('#f2').value,
+activity_type:'tugas',
+class_name:$('#f3').value.trim()||'Semua',
+deadline:$('#f4').value||null,
+status:st,
+created_by:me.id
+});
+
+if(error)return toast(error.message,1);
+
+closeM();
+toast('Tugas tersimpan');
+await refresh();
+}
+
+function formKuis(){
+modal(`
+<h2>Buat Kuis</h2>
+
+Judul
+<input id="f1">
+
+Deskripsi
+<textarea id="f2"></textarea>
+
+Kelas (Semua / nama kelas)
+<input id="f3" value="Semua">
+
+Durasi menit (0 = tanpa timer)
+<input id="f5" type="number" value="0">
+
+Berakhir
+<input id="f4" type="datetime-local">
+
+<label class="op"><input type="checkbox" id="f6"> Boleh mengulang</label>
+
+<div id="qs"></div>
+
+<button class="btn2" onclick="addQ()">${I('plus',16)} Tambah Soal</button>
+<button class="btn2" onclick="saveK('draft')">Simpan Draft</button>
+<button onclick="saveK('pub')">Publikasikan</button>
+`);
+
+addQ();
+}
+
+function addQ(){
+const d=document.createElement('div');
+d.className='card q';
+d.style.margin='10px 0';
+
+d.innerHTML=`
+<b>Soal</b>
+<input class="qq" placeholder="Pertanyaan">
+
+${'ABCD'.split('').map(l=>`<input class="qo" placeholder="Pilihan ${l}">`).join('')}
+
+<select class="qk">
+${'ABCD'.split('').map((l,i)=>`<option value="${i}">Jawaban benar: ${l}</option>`).join('')}
+</select>
+
+<button class="red" onclick="this.parentNode.remove()">Hapus Soal</button>`;
+
+$('#qs').appendChild(d);
+}
+
+async function saveK(st){
+const title=$('#f1').value.trim();
+
+const qs=[...document.querySelectorAll('.q')].map(d=>({
+pertanyaan:d.querySelector('.qq').value.trim(),
+opsi:[...d.querySelectorAll('.qo')].map(i=>i.value.trim()),
+kunci:+d.querySelector('.qk').value
+}));
+
+if(!title)return toast('Judul wajib diisi',1);
+if(!qs.length||qs.some(q=>!q.pertanyaan||q.opsi.some(o=>!o)))return toast('Lengkapi semua soal dan pilihan A–D',1);
+
+const {data,error}=await sb.from('activities').insert({
+title,
+description:$('#f2').value,
+activity_type:'kuis',
+class_name:$('#f3').value.trim()||'Semua',
+duration:+$('#f5').value||0,
+deadline:$('#f4').value||null,
+allow_retry:$('#f6').checked,
+status:st,
+created_by:me.id
+}).select().single();
+
+if(error)return toast(error.message,1);
+
+const rows=qs.map((q,i)=>({
+activity_id:data.id,
+urut:i+1,
+pertanyaan:q.pertanyaan,
+opsi:q.opsi
+}));
+
+const ins=await sb.from('quiz_questions').insert(rows).select();
+if(ins.error)return toast(ins.error.message,1);
+
+const keys=ins.data.map((q,i)=>({
+question_id:q.id,
+kunci:qs[i].kunci
+}));
+
+const ki=await sb.from('quiz_keys').insert(keys);
+if(ki.error)return toast(ki.error.message,1);
+
+closeM();
+toast('Kuis tersimpan');
+await refresh();
+}
+
+async function togPub(i){
+const a=ACT.find(x=>x.id==i);
+
+const {error}=await sb.from('activities').update({
+status:a.status=='pub'?'draft':'pub'
+}).eq('id',i);
+
+if(error)return toast(error.message,1);
+
+await refresh();
+}
+
+async function delAct(i){
+if(!confirm('Hapus aktivitas ini beserta datanya?'))return;
+
+const {error}=await sb.from('activities').delete().eq('id',i);
+if(error)return toast(error.message,1);
+
+toast('Aktivitas dihapus');
+await refresh();
+}
+
+function kerja(i){
+const a=ACT.find(x=>x.id==i);
+const x=sub(i,me.id);
+
+modal(`
+<h2>${E(a.title)}</h2>
+<p>${E(a.description)}</p>
+
+Jawaban / tautan hasil pekerjaan (mis. link Google Drive)
+<textarea id="f1" rows="5">${E(x?.answer||'')}</textarea>
+
+<button onclick="sendT('${i}')">${I('send',16)} Kirim Tugas</button>
+`);
+}
+
+async function sendT(i){
+const a=ACT.find(x=>x.id==i);
+const v=$('#f1').value.trim();
+
+if(!v)return toast('Isi jawaban atau tautan dulu',1);
+
+const old=sub(i,me.id);
+if(old&&old.score!=null)return toast('Tugas sudah dinilai, tidak bisa diubah',1);
+
+const payload={
+activity_id:i,
+student_id:me.id,
+answer:v,
+submitted_at:now()
+};
+
+const {error}=old
+?await sb.from('submissions').update(payload).eq('id',old.id)
+:await sb.from('submissions').insert(payload);
+
+if(error)return toast(error.message,1);
+
+await log('kumpul_tugas',i);
+
+closeM();
+toast('Tugas berhasil dikirim');
+await refresh();
+}
+
+function startKuis(i){
+const a=ACT.find(x=>x.id==i);
+
+if(over(a))return toast('Kuis sudah ditutup',1);
+if(att(i,me.id)&&!a.allow_retry)return toast('Kuis tidak dapat diulang',1);
+
+log('mulai_kuis',i);
+
+const qs=QS[i]||[];
+
+modal(`
+<h2>${E(a.title)}</h2>
+<p>${E(a.description)}</p>
+${a.duration?'<b id="tm" class="bd y" style="font-size:15px"></b>':''}
+
+${qs.map((q,n)=>`
+<div class="card" style="margin:10px 0">
+<b>${n+1}. ${E(q.pertanyaan)}</b>
+${q.opsi.map((o,j)=>`<label class="op"><input type="radio" name="q${n}" value="${j}"> ${'ABCD'[j]}. ${E(o)}</label>`).join('')}
+</div>`).join('')}
+
+<button onclick="sendK('${i}')">${I('send',16)} Kirim Kuis</button>
+`);
+
+if(a.duration){
+let s=a.duration*60;
+
+T=setInterval(()=>{
+s--;
+const e=$('#tm');
+
+if(!e)return clearInterval(T);
+
+e.textContent='Sisa waktu '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+
+if(s<=0){
+clearInterval(T);
+sendK(i);
+}
+},1000);
+}
+}
+
+async function sendK(i){
+const a=ACT.find(x=>x.id==i);
+const qs=QS[i]||[];
+
+const answers=qs.map((q,n)=>{
+const r=document.querySelector(`[name=q${n}]:checked`);
+return r?+r.value:-1;
+});
+
+const {data,error}=await sb.functions.invoke('grade-quiz',{
+body:{
+activity_id:i,
+answers
+}
+});
+
+if(error)return toast(error.message,1);
+if(data.error)return toast(data.error,1);
+
+await log('selesai_kuis',i);
+
+closeM();
+
+modal(`
+<div style="text-align:center">
+<div class="ic c2" style="margin:auto;width:80px;height:80px;border-radius:50%">${I('cup',40)}</div>
+<h2 style="margin-top:12px">Kuis selesai!</h2>
+<p>Nilai kamu</p>
+<b style="font-size:44px;color:var(--sage)">${data.score}</b>
+<p class="g">${data.correct_count} benar dari ${data.total} soal</p>
+</div>
+`);
+
+await refresh();
+}
+
+function hasil(i){
+const a=ACT.find(x=>x.id==i);
+const S=SIS.filter(s=>a.class_name=='Semua'||a.class_name==s.class_name);
+
+if(a.activity_type=='tugas'){
+modal(`
+<h2>${E(a.title)}</h2>
+
+<div class="tw">
+<table>
+<tr><th>Siswa</th><th>Status</th><th>Jawaban</th><th>Nilai</th><th>Catatan</th><th></th></tr>
+
+${S.map(s=>{
+const x=sub(i,s.id);
+
+return `<tr>
+<td>${E(s.name)}</td>
+<td>${x?(x.score!=null?'Dinilai':new Date(x.submitted_at)>new Date(a.deadline)?'Terlambat':'Dikumpulkan'):'Belum'}</td>
+<td style="max-width:160px;word-break:break-all">${x?E(x.answer):'-'}</td>
+${x?`
+<td><input id="n_${s.id}" type="number" min="0" max="100" value="${x.score??''}" style="width:70px"></td>
+<td><input id="c_${s.id}" value="${E(x.feedback||'')}"></td>
+<td><button onclick="nilai('${i}','${s.id}')">Simpan</button></td>`
+:'<td></td><td></td><td></td>'}
+</tr>`;
+}).join('')}
+</table>
+</div>`);
+}else{
+const R=S.map(s=>({s,x:att(i,s.id)}));
+const N=R.filter(r=>r.x).map(r=>r.x.score);
+const qs=QS[i]||[];
+
+modal(`
+<h2>${E(a.title)}</h2>
+<p>Rata-rata <b>${fx(avg(N))}</b> · Tertinggi <b>${N.length?Math.max(...N):'–'}</b> · Terendah <b>${N.length?Math.min(...N):'–'}</b></p>
+
+<div class="tw">
+<table>
+<tr><th>Siswa</th><th>Status</th><th>Nilai</th></tr>
+${R.map(r=>`<tr><td>${E(r.s.name)}</td><td>${r.x?'Selesai':'Belum mengerjakan'}</td><td>${r.x?r.x.score:'-'}</td></tr>`).join('')}
+</table>
+</div>
+
+<h3 style="margin-top:14px">Analisis per soal</h3>
+${qs.map((q,n)=>{
+const t=N.length;
+const b=ATT.filter(x=>x.activity_id==i&&x.answers?.[n]==q.kunci).length;
+const pc=t?Math.round(b/t*100):0;
+
+return `<p>${n+1}. ${E(q.pertanyaan)}<span class="g"> — benar ${b}/${t}</span></p><div class="pb"><i style="width:${pc}%"></i></div>`;
+}).join('')}`);
+}
+}
+
+async function nilai(i,s){
+const x=sub(i,s);
+const v=$('#n_'+s).value;
+
+if(v===''||v<0||v>100)return toast('Nilai harus 0–100',1);
+
+const {error}=await sb.from('submissions').update({
+score:+v,
+feedback:$('#c_'+s).value
+}).eq('id',x.id);
+
+if(error)return toast(error.message,1);
+
+toast('Nilai tersimpan');
+await refresh();
+}
+
+/* ================= REKAP ================= */
+
+V.rek=()=>{
+const S=SIS.filter(s=>kelasFilter=='Semua'||s.class_name==kelasFilter);
+const kelas=[...new Set(SIS.map(s=>s.class_name).filter(Boolean))];
+
+return `
+<h1>Rekap Mentoring</h1>
+
+<div class="card">
+<b>Bobot nilai</b>
+<div class="row" style="justify-content:flex-start">
+Tugas % <input id="wt" type="number" value="${WT.t}" style="width:80px;margin:0">
+Kuis % <input id="wk" type="number" value="${WT.k}" style="width:80px;margin:0">
+<button onclick="setW()">Simpan Bobot</button>
+</div>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h3>Rata-rata Hasil Belajar per Siswa</h3>
+${bars(S.map(s=>({l:s.name.split(' ')[0].slice(0,7),v:Math.round(calc(s).r||0)})))}
+</div>
+
+<div class="row" style="margin:14px 0">
+<select id="kf" onchange="kelasFilter=this.value;go('rek')" style="max-width:180px;margin:0">
+<option value="Semua">Semua kelas</option>
+${kelas.map(k=>`<option ${kelasFilter==k?'selected':''}>${E(k)}</option>`).join('')}
+</select>
+
+<input id="q" placeholder="Cari nama siswa..." oninput="filt()" style="max-width:260px;margin:0">
+
+<span>
+<button class="btn2" onclick="csv()">${I('dl',16)} Excel (CSV)</button>
+<button class="btn2" onclick="print()">${I('print',16)} Cetak / PDF</button>
+<button onclick="formSis()">${I('plus',16)} Tambah Siswa</button>
+</span>
+</div>
+
+<div class="card tw">
+<table id="tb2">
+<tr>
+<th>No</th><th>Nama</th><th>Kelas</th><th>Nilai tugas</th><th>Nilai kuis</th><th>Rata-rata</th><th>Selesai</th><th>Ket.</th><th></th>
+</tr>
+
+${S.map((s,n)=>{
+const c=calc(s);
+
+return `<tr>
+<td>${n+1}</td>
+<td><b>${E(s.name)}</b></td>
+<td>${E(s.class_name)}</td>
+<td>${c.t==null?'Belum mengerjakan':fx(c.t)}</td>
+<td>${c.k==null?'Belum mengerjakan':fx(c.k)}</td>
+<td><b>${fx(c.r)}</b></td>
+<td>${c.p}%</td>
+<td><span class="bd ${c.r==null?'y':c.r>=75?'s':''}">${c.r==null?'Belum ada nilai':c.r>=75?'Tuntas':'Perlu bimbingan'}</span></td>
+<td><button class="btn2" onclick="detail('${s.id}')">Detail</button></td>
+</tr>`;
+}).join('')}
+</table>
+</div>`;
+};
+
+function filt(){
+const q=$('#q').value.toLowerCase();
+
+document.querySelectorAll('#tb2 tr').forEach((r,i)=>{
+if(i)r.style.display=r.textContent.toLowerCase().includes(q)?'':'none';
+});
+}
+
+async function setW(){
+const t=+$('#wt').value;
+const k=+$('#wk').value;
+
+if(t+k!=100||t<0||k<0)return toast('Total bobot harus 100',1);
+
+const s=(await sb.from('settings').select('*').limit(1)).data?.[0];
+
+const {error}=s
+?await sb.from('settings').update({bobot_tugas:t,bobot_kuis:k}).eq('id',s.id)
+:await sb.from('settings').insert({bobot_tugas:t,bobot_kuis:k});
+
+if(error)return toast(error.message,1);
+
+WT={t,k};
+toast('Bobot tersimpan');
+await refresh();
+}
+
+function csv(){
+let r=[['No','Nama','Kelas','Nilai Tugas','Nilai Kuis','Rata-rata','Selesai %']];
+
+SIS.filter(s=>kelasFilter=='Semua'||s.class_name==kelasFilter).forEach((s,n)=>{
+const c=calc(s);
+r.push([n+1,s.name,s.class_name,fx(c.t),fx(c.k),fx(c.r),c.p]);
+});
+
+const a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob(['\ufeff'+r.map(x=>x.map(v=>'"'+v+'"').join(',')).join('\n')],{type:'text/csv'}));
+a.download='rekap-nilai.csv';
+a.click();
+}
+
+function detail(i){
+const s=SIS.find(x=>x.id==i);
+
+modal(`
+<h2>${E(s.name)}</h2>
+<p class="g">${E(s.username)} · ${E(s.class_name)}</p>
+
+<h3>Riwayat aktivitas</h3>
+<div class="tw">
+<table>
+${LOGS.filter(l=>l.student_id==i).slice(0,30).map(l=>`<tr><td>${E(AL[l.activity]||l.activity)}</td><td class="g">${F(l.created_at)}</td></tr>`).join('')||'<tr><td>Belum ada aktivitas</td></tr>'}
+</table>
+</div>
+`);
+}
+
+function formSis(){
+modal(`
+<h2>Tambah Siswa</h2>
+
+Nama lengkap
+<input id="f1">
+
+Username
+<input id="f2" autocapitalize="none">
+
+Kelas
+<input id="f4" placeholder="VII A">
+
+<div id="pwResult"></div>
+
+<button onclick="saveS()">Buat Akun Siswa</button>
+`);
+}
+
+async function saveS(){
+const nama=$('#f1').value.trim();
+const username=$('#f2').value.trim().toLowerCase();
+const kelas=$('#f4').value.trim();
+
+if(!nama||!username||!kelas)return toast('Lengkapi nama, username, dan kelas',1);
+
+const {data,error}=await sb.functions.invoke('create-student',{
+body:{
+name:nama,
+username,
+class_name:kelas
+}
+});
+
+if(error)return toast(error.message,1);
+if(data?.error)return toast(data.error,1);
+
+const pw=data?.password||data?.initial_password||data?.temp_password;
+
+$('#pwResult').innerHTML=`
+<div class="card" style="margin-top:10px">
+<b>Akun siswa dibuat.</b>
+<p class="g">
+Username: <b>${E(username)}</b><br>
+Password awal: <b>${E(pw||'Tidak dikembalikan oleh Edge Function')}</b>
+</p>
+<p class="g">Catat dan berikan password ini kepada siswa. Siswa dapat menggantinya di menu Profil.</p>
+</div>`;
+
+await refresh();
+}
+
+/* ================= HASIL BELAJAR ================= */
+
+V.has=()=>{
+const A=vis(me);
+const c=calc(me);
+
+return `
+<div class="card hero">
+<div class="row">
+<div>
+<h1>Hasil Belajar</h1>
+<p class="g" style="font-size:14px">${c.r>=75?'Hebat! Pertahankan prestasimu.':'Terus semangat, kamu pasti bisa!'}</p>
+</div>
+<div class="ic c2" style="width:70px;height:70px;border-radius:50%">${I('cup',34)}</div>
+</div>
+</div>
+
+<div class="gr">
+${card('Rata-rata nilai',fx(c.r),'chart','c3')}
+${card('Aktivitas selesai',c.p+'%','ok')}
+${card('Nilai tugas',fx(c.t),'file','c2')}
+${card('Nilai kuis',fx(c.k),'help','c3')}
+</div>
+
+<div class="card">
+<div class="pb"><i style="width:${c.p}%"></i></div>
+</div>
+
+<div class="card tw" style="margin-top:14px">
+<table>
+<tr><th>Aktivitas</th><th>Jenis</th><th>Status</th><th>Nilai</th><th>Catatan guru</th></tr>
+
+${A.map(a=>{
+const x=a.activity_type=='tugas'?sub(a.id,me.id):att(a.id,me.id);
+
+return `<tr>
+<td><b>${E(a.title)}</b></td>
+<td><span class="bd ${a.activity_type=='kuis'?'s':''}">${a.activity_type}</span></td>
+<td>${x?'Selesai':'Belum mengerjakan'}</td>
+<td>${x?.score??'-'}</td>
+<td>${E(a.activity_type=='tugas'?x?.feedback||'':'')}</td>
+</tr>`;
+}).join('')||'<tr><td colspan="5">Belum ada aktivitas pembelajaran</td></tr>'}
+</table>
+</div>`;
+};
+
+/* ================= PROFIL ================= */
+
+V.prof=()=>`
+<h1>Profil</h1>
+
+<div class="card" style="max-width:480px">
+<div class="av" style="width:72px;height:72px;font-size:28px;margin-bottom:10px">${E(me.name[0]).toUpperCase()}</div>
+
+<h3>${E(me.name)}</h3>
+<p class="g">
+Username: ${E(me.username)}<br>
+${me.role=='siswa'?'Kelas: '+E(me.class_name):'Guru'}
+</p>
+
+<h3>Ubah password</h3>
+Password baru (min. 6 karakter)
+<input id="np" type="password">
+
+<button onclick="chPw()">Simpan Password</button>
+</div>`;
+
+async function chPw(){
+const v=$('#np').value;
+
+if(v.length<6)return toast('Minimal 6 karakter',1);
+
+const {error}=await sb.auth.updateUser({password:v});
+
+if(error)return toast(error.message,1);
+
+$('#np').value='';
+toast('Password berhasil diubah');
+}
+
+/* ================= SESSION ================= */
+
+(async()=>{
+const {data:{session}}=await sb.auth.getSession();
+
+if(!session)return;
+
+const {data:profile,error}=await sb
+.from('profiles')
+.select('*')
+.eq('id',session.user.id)
+.single();
+
+if(error||!profile){
+await sb.auth.signOut();
+return;
+}
+
+me=profile;
+
+try{
+await loadAll();
+start();
+}catch(e){
+console.error(e);
+toast('Gagal memuat data: '+e.message,1);
+}
+})();
+</script>
+
+</body>
+</html>
